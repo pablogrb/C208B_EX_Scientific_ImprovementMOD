@@ -11,6 +11,11 @@
                         "date":  134390725024739481
                     },
                     {
+                        "path":  "SimObjects/Airplanes/asobo_c208b/attachments/asobo/function_interior_cabin_scientific/model/interior_scientific.xml",
+                        "size":  1566,
+                        "date":  134416522296853451
+                    },
+                    {
                         "path":  "SimObjects/Airplanes/asobo_c208b/attachments/asobo/function_interior_cabin_scientific/navigation_graph/navigation_graph_passenger.cfg",
                         "size":  3580,
                         "date":  134385333940901459

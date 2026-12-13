@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModelInfo>
+    <LODS>
+        <LOD minSize="130" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD00.gltf"/>
+        <LOD minSize="80" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD01.gltf"/>
+        <LOD minSize="50" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD02.gltf"/>
+        <LOD minSize="25" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD03.gltf"/>
+        <LOD minSize="10" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD04.gltf"/>
+        <LOD minSize="1" ModelFile="..\..\Part_Interior_Scientific\model\Asobo_C208B_Interior_Scientific_LOD05.gltf"/>
+    </LODS>
+    <Behaviors Version="2" Revision="1">
+        <IncludeBase RelativeFile="interior_scientific.behavior.xml"/>
+        <Component ID="Scientific_Outlet_Power_Control" UpdateFrequencyPreset="Asobo_Default_NeverStop">
+            <Update InteractionModel="All" Frequency="5">
+                (B:INOP_SWITCH_POWEROUTLET_VAC, Bool)
+                (A:CIRCUIT SWITCH ON:'Scientific_LiDAR'_n, Bool) !=
+                if{ 'Scientific_LiDAR'_n (&gt;K:ELECTRICAL_CIRCUIT_TOGGLE) }
+                (B:INOP_SWITCH_POWEROUTLET_VAC, Bool)
+                (A:CIRCUIT SWITCH ON:'Scientific_Camera'_n, Bool) !=
+                if{ 'Scientific_Camera'_n (&gt;K:ELECTRICAL_CIRCUIT_TOGGLE) }
+            </Update>
+        </Component>
+    </Behaviors>
+</ModelInfo>

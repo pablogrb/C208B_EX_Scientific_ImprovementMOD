@@ -4,11 +4,13 @@
 
 The [scientific cabin systems configuration](../SimObjects/Airplanes/asobo_c208b/attachments/asobo/function_interior_cabin_scientific/config/systems.cfg) adds an aircraft-native MSFS 2024 v2 electrical network. No external runtime, EFB script, or new power source is involved. The scientific preset already attaches this cabin and auto-merges its systems configuration. Attachment-local indices start at 1 and are reassigned during merging; consumers must use component names, not assumed final numeric indices.
 
+The [scientific cabin model behavior](../SimObjects/Airplanes/asobo_c208b/attachments/asobo/function_interior_cabin_scientific/model/interior_scientific.xml) synchronizes both circuit switches to the existing cockpit 115 VAC outlet switch. This is a control mapping only: the loads remain on the 28 V distribution bus, and neither an inverter nor a 115 VAC supply is modeled. The switch's existing INOP tooltip is unchanged. The model override retains the stock model references and includes its compiled behavior; compatibility with simulator updates must be checked.
+
 The stock exterior systems configuration (including changes from the optional Caravan Improvement Mod) is not overridden. Non-scientific presets do not attach this cabin and should receive no new network.
 
-Crew restrictions are deliberately deferred at the user's request. This increment does not yet add EFB switches or powered-state UI. Use the simulator Electrical System debug window to control and inspect the circuits.
+Crew restrictions are deliberately deferred at the user's request. This increment does not yet add EFB switches or powered-state UI. The Electrical System debug window can inspect the circuits; when the model behavior runs, it restores their switch positions to match the cockpit switch.
 
-Switch initialization is inherited from the simulator flight state. In the engine-running test both circuits initially had their switches ON; this increment does not force a cold/off startup state.
+The control synchronizes circuit switches after loading, including when a saved flight has a different initial circuit state. Actual energized state still depends on supply voltage and breakers.
 
 ## Loads and protection
 
@@ -51,7 +53,7 @@ The focused checks validate loads, topology, protection headroom, names and loca
 After installing and restarting MSFS, load the scientific variant on the ground, enable the battery and generator (or connected external power), and open **Behaviors > Debug > Electrical System**. Enable **Breakers Trip**. Verify:
 
 1. `Scientific_Equipment_Bus`, `Scientific_LiDAR` and `Scientific_Camera` exist; no electrical configuration errors appear in the console.
-2. With both circuit switches off, group current is zero. Turn each circuit on independently in the debug window. Near 28 V expect approximately 15.00 A and 16.07 A respectively; allow 5% for bus voltage/rounding. Both together should add approximately 31.07 A.
+2. With the 115 VAC switch off, both circuit switches and currents should be off. Turn it on and verify both switches turn on. Near 28 V expect approximately 15.00 A and 16.07 A respectively; allow 5% for bus voltage/rounding. Both together should add approximately 31.07 A. Repeat with the EFB closed and after switching camera views.
 3. Pull the LiDAR branch breaker: only LiDAR current falls to zero. Repeat for the camera. Pull the feeder breaker: both groups lose supply. Reset each breaker afterwards.
 4. Remove all power sources: both groups lose power even if their switches remain on. Below 20 V, neither circuit should report operational power. Switch position alone must never be treated as proof of power.
 5. Leave the EFB closed and confirm the electrical loads remain active. This network is owned by the aircraft simulation.
@@ -59,7 +61,17 @@ After installing and restarting MSFS, load the scientific variant on the ground,
 
 Use named SimVars such as `(A:CIRCUIT ON:'Scientific_LiDAR'_n, Bool)`, `(A:ELECTRICAL CIRCUIT AMPS:'Scientific_LiDAR'_n, Amperes)` and `(A:ELECTRICAL CIRCUIT VOLTAGE:'Scientific_LiDAR'_n, Volts)` for actual state. `CIRCUIT SWITCH ON` describes the switch request separately.
 
-## Simulator results
+## Outlet-switch mapping results
+
+Verified on 2026-12-13 in MSFS 2024 1.9.36.0 with the Caravan Improvement Mod active and the EFB closed:
+
+- With 28.01 V available, 115 VAC switch ON produced 15.01 A on LiDAR and 16.08 A on camera. Switch OFF left both circuits off without load.
+- In exterior view, attempting to turn LiDAR on in the debug window while the cockpit switch was OFF resulted in LiDAR returning to OFF.
+- With the cockpit switch ON and all electrical sources off, LiDAR remained switched ON but could not function and had no load.
+
+Automatic breaker trip timing, behavior across simulator updates, and every camera/LOD state remain unverified. The current switch mapping controls both instruments together; individual controls and the specialist restriction remain future work.
+
+## Simulator results before outlet-switch mapping
 
 Verified on 2026-11-13 in MSFS 2024 1.9.24.0, using the installed Community package:
 

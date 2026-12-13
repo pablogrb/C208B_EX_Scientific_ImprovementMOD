@@ -21,7 +21,7 @@ To uninstall, close the simulator and remove the `C208B_EX_Scientific_Improvemen
 
 Select the scientific observations variant and use the EFB loading controls to add or remove up to two passengers. They appear in the existing specialist seats and contribute to aircraft payload weight.
 
-The first scientific electrical increment adds separate LiDAR and camera circuits, each including a stabilized mount, on a protected scientific-equipment bus. Control and inspect them through the simulator electrical debug window for now. EFB equipment controls and crew restrictions are not implemented yet.
+The scientific electrical system adds separate LiDAR and camera circuits, each including a stabilized mount, on a protected scientific-equipment bus. The cockpit 115 VAC switch controls both circuits together; the switch's tooltip still says INOP. Inspect the circuits through the simulator electrical debug window. EFB equipment controls and crew restrictions are not implemented yet.
 
 ## Technical documentation
 
